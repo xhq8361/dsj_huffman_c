@@ -1,0 +1,45 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "mingw-release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "environment": {
+        "PATH": "I:/mingw/mingw64/bin;I:/Qt/6.12.1/mingw_64/bin;$penv{PATH}",
+        "TMP": "${sourceDir}/build-tmp",
+        "TEMP": "${sourceDir}/build-tmp"
+      },
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_C_FLAGS_RELEASE": "-O3 -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELEASE": "-O3 -DNDEBUG",
+        "CMAKE_C_COMPILER": "I:/mingw/mingw64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "I:/mingw/mingw64/bin/c++.exe",
+        "CMAKE_MAKE_PROGRAM": "I:/mingw/mingw64/bin/ninja.exe",
+        "CMAKE_PREFIX_PATH": "I:/Qt/6.12.1/mingw_64",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "mingw-release",
+      "configurePreset": "mingw-release"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "mingw-release",
+      "configurePreset": "mingw-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

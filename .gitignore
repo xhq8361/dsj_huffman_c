@@ -1,0 +1,6 @@
+/build*/
+/cmake-build-*/
+/tmp/*
+!/tmp/.gitkeep
+/.idea/
+__pycache__/
